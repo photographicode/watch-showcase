@@ -21,7 +21,8 @@ URL flags:
   - The watch sits above the text, with separate camera keyframes.
   - The anatomy view stacks the parts vertically.
   - Pixel ratio is capped at 1.5 and texture resolution is halved.
-- Total scroll is about 7.4 screen heights on desktop.
+- Total scroll is about 5.9 screen heights on desktop and 6.6 on a phone.
+- **Milestone snapping:** a short scroll or swipe glides to the next milestone in that direction: hero, each caption, exploded view, last part, specs. Each gesture moves one milestone at most. The phone hero (watch plus buy panel), the walk through the parts and the specs/footer text scroll freely.
 
 ## Files
 

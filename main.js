@@ -89,8 +89,28 @@ function buildTimeline() {
   const [k1, k2, k3] = [...document.querySelectorAll('.cap')].map(el => (top(el) + el.offsetHeight / 2) / vh - 0.5);
   const a = Y(document.getElementById('anatomy')), s = Y(document.getElementById('specs')), L = s - a;
   // ?debug: no scrub smoothing, so every scroll position maps to one exact frame (frame-by-frame audits)
-  const scrub = new URLSearchParams(location.search).has('debug') ? true : 1.1;
-  const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' }, scrollTrigger: { start: 0, end: 'max', scrub } });
+  const debug = new URLSearchParams(location.search).has('debug');
+  const scrub = debug ? true : (MOBILE ? 0.6 : 1.1);
+  // Milestones (in vh): hero, three captions, exploded view in, last part, specs. A short scroll in either
+  // direction glides to the next milestone; the part walk and the specs/footer text scroll freely.
+  // On phones the hero (watch + buy panel) is taller than the screen: it scrolls freely until its end (hEnd).
+  const aIn = a + 0.2 * L, aOut = a + 0.68 * L, sp = s - 0.12 * L, hero = document.getElementById('hero');
+  const hEnd = Math.max(0, (top(hero) + hero.offsetHeight) / vh - 1), hz = hEnd > 0.05;
+  const M = [0, k1, k2, k3, aIn, aOut, sp];
+  const zone = x => (hz && x < hEnd - 0.02 ? 3 : x > aIn + 0.02 && x < aOut - 0.02 ? 1 : x > sp + 0.02 ? 2 : 0);
+  let rest = scrollY / vh; // where the page last came to rest: "next milestone" is counted from there
+  const pick = (cur, to, dir) => {
+    const z = zone(cur);
+    if (z && zone(to) === z) return to;
+    // a long drag or a nav-link jump counts from where it landed, a short swipe from where it began
+    const ref = Math.abs(cur - rest) > 0.6 ? cur : dir > 0 ? Math.min(rest, cur) : Math.max(rest, cur);
+    const ahead = M.filter(m => (dir > 0 ? m > ref + 0.01 : m < ref - 0.01));
+    if (!ahead.length) return to;
+    return dir > 0 ? ahead[0] : ahead[ahead.length - 1]; // one milestone per gesture, even on a hard flick
+  };
+  const snapTo = (v, self) => { rest = pick(self.progress * total, v * total, self.direction); return rest / total; };
+  const snap = debug ? undefined : { snapTo, duration: { min: 0.25, max: 0.8 }, delay: 0.06, ease: 'power2.inOut' };
+  const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' }, scrollTrigger: { start: 0, end: 'max', scrub, snap } });
   tl.to({}, { duration: total }, 0);
   const { px: px1, ...cap1 } = K.cap1;
   // hero -> caption 1: one full turn; the sideways slide waits until the buy panel has faded
@@ -157,7 +177,8 @@ document.getElementById('add').addEventListener('click', () => {
   say('Added to cart. Concept demo: nothing is charged.');
 });
 document.getElementById('buy').addEventListener('click', () => say('Checkout is disabled in this concept demo.'));
-gsap.to('.buy', { opacity: 0, y: -40, ease: 'none', scrollTrigger: { start: 0, end: () => innerHeight * 0.45, scrub: true } });
+// phones: the buy panel sits below the watch and must stay readable while scrolled to, so it only fades on desktop
+if (!MOBILE) gsap.to('.buy', { opacity: 0, y: -40, ease: 'none', scrollTrigger: { start: 0, end: () => innerHeight * 0.45, scrub: true } });
 document.querySelectorAll('.cap').forEach(el => ScrollTrigger.create({ trigger: el, start: 'top 25%', end: 'bottom 60%', toggleClass: 'on' }));
 
 // ---------- loop ----------
@@ -198,7 +219,8 @@ addEventListener('resize', () => {
 });
 
 // Compile every shader variant up front (parallel where the driver allows) so scrolling never hitches.
-await renderer.compileAsync(scene, camera);
+// compileAsync polls on rAF, which a background tab pauses: never let it hold the page back more than 1.5 s.
+await Promise.race([renderer.compileAsync(scene, camera), new Promise(r => setTimeout(r, 1500))]);
 buildTimeline();
 renderer.setAnimationLoop(frame);
 window.__dbg.frame = () => frame(performance.now()); // render one frame on demand (pane throttles rAF when unfocused)
@@ -224,6 +246,7 @@ if (new URLSearchParams(location.search).has('debug')) window.__audit = async (s
   const sel = ['.buy', '.cap.on', '.anatomy-head h2', '#card', '.spec-grid', '.specs-inner h2'], rows = [];
   for (let p = 0; p <= total + 0.01; p += step) {
     scrollTo(0, p * vh); await new Promise(r => setTimeout(r, 380));
+    ScrollTrigger.update(); frame(performance.now()); // render this step even if rAF is throttled
     const c = caseRect(), hits = [];
     for (const s of sel) document.querySelectorAll(s).forEach(el => {
       const r = el.getBoundingClientRect();
