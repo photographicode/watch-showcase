@@ -77,7 +77,7 @@ main, .site-footer { position: relative; z-index: 1; }
 
 /* cinematic */
 .cinema { position: relative; }
-.cap { height: 90vh; display: flex; flex-direction: column; justify-content: center; max-width: 420px; opacity: 0; transform: translateY(30px); transition: opacity .9s, transform .9s; }
+.cap { height: 72vh; display: flex; flex-direction: column; justify-content: center; max-width: 420px; opacity: 0; transform: translateY(30px); transition: opacity .9s, transform .9s; }
 .cap.on { opacity: 1; transform: none; }
 .cap.left { margin-left: 96px; }
 .cap.right { margin-left: auto; margin-right: 96px; }
@@ -85,7 +85,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .cap p:not(.kicker) { color: #bdb9b2; font-size: 16px; }
 
 /* anatomy */
-.anatomy { height: 330vh; position: relative; }
+.anatomy { height: 240vh; position: relative; }
 .anatomy-sticky { position: sticky; top: 0; height: 100vh; pointer-events: none; }
 .anatomy-head { position: absolute; top: 120px; left: 64px; }
 .anatomy-head h2 { font-size: 40px; }
@@ -102,7 +102,7 @@ main, .site-footer { position: relative; z-index: 1; }
 #card-desc { color: #bdb9b2; font-size: 14px; }
 
 /* specs */
-.specs { min-height: 130vh; display: flex; justify-content: flex-end; align-items: center; padding: 140px 96px 120px; }
+.specs { min-height: 110vh; display: flex; justify-content: flex-end; align-items: center; padding: 140px 96px 120px; }
 .specs-inner { width: 620px; }
 .spec-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; margin-top: 26px; }
 .spec-grid div { padding: 14px 0; border-bottom: 1px solid var(--line); }
@@ -136,7 +136,7 @@ main, .site-footer { position: relative; z-index: 1; }
   .facts { margin: 20px 0 22px; }
   .btn { height: 50px; font-size: 12px; letter-spacing: .14em; }
   .scroll-cue { display: none; }
-  .cap, .cap.left, .cap.right { height: 85svh; max-width: none; margin: 0; padding: 0 22px 8svh; justify-content: flex-end; background: linear-gradient(rgba(6, 6, 7, 0) 52%, rgba(6, 6, 7, .82) 68%, rgba(6, 6, 7, .82) 100%); }
+  .cap, .cap.left, .cap.right { height: 74svh; max-width: none; margin: 0; padding: 0 22px 8svh; justify-content: flex-end; background: linear-gradient(rgba(6, 6, 7, 0) 52%, rgba(6, 6, 7, .82) 68%, rgba(6, 6, 7, .82) 100%); }
   .cap h2, .anatomy h2, .specs h2 { font-size: 32px; }
   .cap p:not(.kicker) { font-size: 15px; text-shadow: 0 1px 12px #000; }
   .anatomy-head { top: 72px; left: 20px; }
@@ -145,7 +145,8 @@ main, .site-footer { position: relative; z-index: 1; }
   #card h3 { font-size: 20px; margin: 2px 0 4px; }
   #card-desc { font-size: 13px; }
   .tag { width: 20px; height: 20px; margin: -10px 0 0 -10px; font-size: 9px; }
-  .specs { display: block; min-height: 0; padding: 56svh 0 64px; }
+  .anatomy { height: 220vh; }
+  .specs { display: block; min-height: 0; padding: 46svh 0 64px; }
   .specs-inner { width: auto; padding: 32px 20px 0; background: linear-gradient(rgba(6, 6, 7, 0), var(--bg) 90px); }
   .spec-grid { column-gap: 18px; }
   .spec-grid dd { font-size: 14px; }
