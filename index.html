@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fossil Signature CS-1 38mm Automatic — 3D Concept</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/",
+        "gsap": "./vendor/gsap/index.js",
+        "gsap/": "./vendor/gsap/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="loader"><span>Preparing the watch…</span></div>
+
+  <header class="site-header">
+    <a class="brand" href="#hero" aria-label="Fossil home">
+      <span class="brand-mark">FOSSIL</span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#hero">New</a>
+      <a href="#hero">Men</a>
+      <a href="#hero">Women</a>
+      <a href="#hero" class="active">Watches</a>
+      <a href="#anatomy">Signature</a>
+      <a href="#specs">Specs</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+      <button class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.8 4.2-5.6 7.5-5.6s6.1 1.8 7.5 5.6"/></svg></button>
+      <button class="icon-btn bag" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 016 0V8"/></svg><span id="bag-count">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Shopping hero -->
+    <section id="hero" class="hero">
+      <div class="hero-stage"></div>
+      <aside class="buy">
+        <p class="crumbs">Watches / Men / Automatic</p>
+        <p class="eyebrow">New · Signature CS-1</p>
+        <h1>Signature CS-1<br><span>38mm Three-Hand Date Automatic</span></h1>
+        <p class="ref">FSI1000 · Black sunray dial · Stainless steel bracelet</p>
+        <p class="price">₹ 75,995 <small>Inclusive of all taxes</small></p>
+        <p class="desc">A compact, low-key automatic. Black sunray steel catches the light around a concentric centre, a framed date sits at six, and a domed sapphire crystal closes it all in. Turn it over to watch the rotor work.</p>
+        <ul class="facts">
+          <li><b>38</b><span>mm case</span></li>
+          <li><b>10</b><span>ATM</span></li>
+          <li><b>38</b><span>hour reserve</span></li>
+        </ul>
+        <div class="ctas">
+          <button id="add" class="btn btn-ghost">Add to cart</button>
+          <button id="buy" class="btn btn-solid">Buy now</button>
+        </div>
+        <p class="assure">Free shipping · 5-year warranty · No battery required</p>
+      </aside>
+      <a class="scroll-cue" href="#cinema">Scroll to explore<i></i></a>
+    </section>
+
+    <!-- 2. Cinematic -->
+    <section id="cinema" class="cinema">
+      <div class="cap left"><p class="kicker">01 — Light</p><h2>Cut from shadow.</h2><p>Polished steel only shows what it reflects. In low light the case turns into a few clean lines and one long highlight running along the bezel.</p></div>
+      <div class="cap right"><p class="kicker">02 — Dial</p><h2>A dial that holds the light.</h2><p>Sunray brushing on the outer ring and a concentric CD-cut centre make the black dial change as you turn it, from deep ink to brushed silver.</p></div>
+      <div class="cap left"><p class="kicker">03 — Heart</p><h2>Open at the back.</h2><p>A sapphire caseback shows the self-winding calibre at work. The rotor swings with your wrist and the balance beats eight times a second.</p></div>
+    </section>
+
+    <!-- 3. Exploded anatomy -->
+    <section id="anatomy" class="anatomy">
+      <div class="anatomy-sticky">
+        <div class="anatomy-head">
+          <p class="kicker">Anatomy</p>
+          <h2>Eleven parts,<br>one heartbeat.</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Specifications -->
+    <section id="specs" class="specs">
+      <div class="specs-inner">
+        <p class="kicker">Specifications</p>
+        <h2>The numbers that matter.</h2>
+        <dl class="spec-grid">
+          <div><dt>Case diameter</dt><dd>38 mm</dd></div>
+          <div><dt>Case thickness</dt><dd>11.2 mm<sup>*</sup></dd></div>
+          <div><dt>Lug-to-lug</dt><dd>46 mm<sup>*</sup></dd></div>
+          <div><dt>Lug width</dt><dd>20 mm</dd></div>
+          <div><dt>Case material</dt><dd>Stainless steel, polished</dd></div>
+          <div><dt>Crystal</dt><dd>Domed sapphire</dd></div>
+          <div><dt>Caseback</dt><dd>Exhibition sapphire, screwed</dd></div>
+          <div><dt>Water resistance</dt><dd>10 ATM / 100 m</dd></div>
+          <div><dt>Movement</dt><dd>Automatic, Sellita SW200-1</dd></div>
+          <div><dt>Jewels / frequency</dt><dd>26 jewels · 28,800 vph (4 Hz)</dd></div>
+          <div><dt>Power reserve</dt><dd>38 hours</dd></div>
+          <div><dt>Functions</dt><dd>Hours, minutes, central seconds, date</dd></div>
+          <div><dt>Dial</dt><dd>Black sunray, CD-cut centre</dd></div>
+          <div><dt>Bracelet</dt><dd>Stainless steel, three-link</dd></div>
+          <div><dt>Clasp</dt><dd>Double-push butterfly</dd></div>
+          <div><dt>Fits wrist</dt><dd>200 ± 5 mm</dd></div>
+          <div><dt>Battery</dt><dd>None, self-winding</dd></div>
+          <div><dt>Warranty</dt><dd>5 years</dd></div>
+        </dl>
+        <p class="note"><sup>*</sup> Estimated for this concept model. The product page does not list it.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span class="brand-mark small">FOSSIL</span>
+    <p><strong>Concept demo.</strong> This is an unofficial 3D product showcase made for a project. It is not a Fossil store: nothing is sold and no payment is taken. The watch is a procedurally built 3D model, not a product photograph.</p>
+  </footer>
+
+  <!-- exploded-view labels -->
+  <div id="labels" aria-live="polite">
+    <svg id="leader"><line x1="0" y1="0" x2="0" y2="0"/><circle r="4"/></svg>
+    <div id="tags"></div>
+    <div id="card">
+      <p class="card-num"><span id="card-i">01</span> / <span id="card-n">11</span></p>
+      <h3 id="card-name"></h3>
+      <p id="card-desc"></p>
+    </div>
+  </div>
+  <div id="toast" role="status"></div>
+  <div id="fps" hidden></div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
